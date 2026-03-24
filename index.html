@@ -7,7 +7,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;500;600;700&display=swap');
-
+ 
   :root {
     --bg-deep:    #05071a;
     --bg-mid:     #0b0f2e;
@@ -28,11 +28,11 @@
     --bar-desacuerdo: #f97316;
     --bar-total-desacuerdo: #ef4444;
   }
-
+ 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
+ 
   html { scroll-behavior: smooth; }
-
+ 
   body {
     background-color: var(--bg-deep);
     background-image: url('fondo_animacion.jpg');
@@ -43,7 +43,7 @@
     color: var(--text-main);
     min-height: 100vh;
   }
-
+ 
   body::before {
     content: '';
     position: fixed;
@@ -51,9 +51,9 @@
     background: linear-gradient(135deg, rgba(5,7,26,0.92) 0%, rgba(11,15,46,0.88) 60%, rgba(5,7,26,0.95) 100%);
     z-index: 0;
   }
-
+ 
   #root { position: relative; z-index: 1; }
-
+ 
   /* ── HEADER ── */
   header {
     padding: 2rem 2rem 1.2rem;
@@ -65,12 +65,12 @@
     backdrop-filter: blur(12px);
     flex-wrap: wrap;
   }
-
+ 
   header img.logo {
     height: 72px;
     width: auto;
   }
-
+ 
   .header-text h1 {
     font-family: 'Rajdhani', sans-serif;
     font-weight: 700;
@@ -81,21 +81,21 @@
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
-
+ 
   .header-text p {
     color: var(--text-muted);
     font-size: .9rem;
     margin-top: .25rem;
     letter-spacing: .03em;
   }
-
+ 
   .header-stats {
     margin-left: auto;
     display: flex;
     gap: 1rem;
     flex-wrap: wrap;
   }
-
+ 
   .stat-pill {
     background: rgba(79, 110, 255, 0.12);
     border: 1px solid rgba(79, 110, 255, 0.35);
@@ -117,7 +117,7 @@
     letter-spacing: .06em;
     text-transform: uppercase;
   }
-
+ 
   /* ── NAV TABS ── */
   nav.tabs {
     display: flex;
@@ -133,7 +133,7 @@
     border-bottom: 1px solid var(--border);
   }
   nav.tabs::-webkit-scrollbar { display: none; }
-
+ 
   nav.tabs button {
     background: transparent;
     border: 1px solid var(--border);
@@ -158,11 +158,11 @@
     color: #fff;
     font-weight: 600;
   }
-
+ 
   /* ── SECTIONS ── */
   .section { display: none; padding: 2rem; }
   .section.active { display: block; }
-
+ 
   /* ── SECTION TITLE ── */
   .section-title {
     font-family: 'Rajdhani', sans-serif;
@@ -190,12 +190,12 @@
     font-size: 1rem;
     flex-shrink: 0;
   }
-
+ 
   /* ── GRID ── */
   .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
   .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
   .grid-auto { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; }
-
+ 
   @media (max-width: 900px) {
     .grid-2, .grid-3 { grid-template-columns: 1fr; }
     header { flex-direction: column; align-items: flex-start; }
@@ -204,7 +204,7 @@
   @media (max-width: 600px) {
     .section { padding: 1rem; }
   }
-
+ 
   /* ── CARD ── */
   .card {
     background: var(--bg-card);
@@ -215,7 +215,7 @@
     transition: border-color .25s;
   }
   .card:hover { border-color: rgba(100, 130, 255, 0.4); }
-
+ 
   .card-title {
     font-family: 'Rajdhani', sans-serif;
     font-size: .95rem;
@@ -227,15 +227,15 @@
     padding-bottom: .5rem;
     border-bottom: 1px solid var(--border);
   }
-
+ 
   .card.span-full { grid-column: 1 / -1; }
-
+ 
   .chart-wrap {
     position: relative;
     width: 100%;
   }
   .chart-wrap canvas { display: block; }
-
+ 
   /* ── SATISFACTION GAUGE ── */
   .gauge-wrap {
     display: flex;
@@ -251,9 +251,9 @@
     line-height: 1;
   }
   .gauge-label { color: var(--text-muted); font-size: .85rem; text-align: center; }
-
+ 
   .stars { font-size: 1.8rem; letter-spacing: .1em; }
-
+ 
   /* ── LIKERT TABLE ── */
   .likert-legend {
     display: flex;
@@ -279,7 +279,7 @@
   .leg-n::before   { background: #6b7280; }
   .leg-ed::before  { background: #f97316; }
   .leg-ced::before { background: #ef4444; }
-
+ 
   /* ── COMMENT TAGS ── */
   .tag-cloud {
     display: flex;
@@ -305,7 +305,7 @@
     font-size: .7rem;
     font-weight: 700;
   }
-
+ 
   /* ── NPS / SATISFACTION BARS ── */
   .sat-bars { display: flex; flex-direction: column; gap: .5rem; margin-top: .5rem; }
   .sat-row { display: flex; align-items: center; gap: .6rem; font-size: .82rem; }
@@ -313,10 +313,10 @@
   .sat-bar-bg { flex: 1; background: rgba(255,255,255,0.07); border-radius: 4px; height: 18px; overflow: hidden; }
   .sat-bar-fill { height: 100%; border-radius: 4px; display: flex; align-items: center; padding-left: .4rem; font-size: .72rem; font-weight: 600; transition: width .8s ease; }
   .sat-row .sat-count { width: 30px; font-size: .75rem; color: var(--text-muted); }
-
+ 
   /* ── COLOQUIO badge ── */
   .badge-no { background: rgba(107,114,128,0.25); color: #9ca3af; }
-
+ 
   /* ── FOOTER ── */
   footer {
     padding: 1.5rem 2rem;
@@ -326,7 +326,7 @@
     border-top: 1px solid var(--border);
     margin-top: 2rem;
   }
-
+ 
   /* ── EXPAND HINT ── */
   .card {
     position: relative;
@@ -352,7 +352,7 @@
   .card.expandable:hover .expand-hint { opacity: 1; }
   .card.expandable { cursor: zoom-in; }
   .card.expandable:hover { border-color: rgba(0,229,255,0.45); box-shadow: 0 0 18px rgba(79,110,255,0.2); }
-
+ 
   /* ── MODAL OVERLAY ── */
   #chartModal {
     display: none;
@@ -363,7 +363,7 @@
     justify-content: center;
   }
   #chartModal.open { display: flex; }
-
+ 
   #modalBackdrop {
     position: absolute;
     inset: 0;
@@ -372,7 +372,7 @@
     cursor: zoom-out;
     animation: fadeInBg .25s ease;
   }
-
+ 
   @keyframes fadeInBg {
     from { opacity:0; }
     to   { opacity:1; }
@@ -381,7 +381,7 @@
     from { opacity:0; transform: scale(.92) translateY(12px); }
     to   { opacity:1; transform: scale(1) translateY(0); }
   }
-
+ 
   #modalBox {
     position: relative;
     z-index: 1;
@@ -397,14 +397,14 @@
     box-shadow: 0 0 60px rgba(79,110,255,0.18), 0 24px 60px rgba(0,0,0,0.6);
     animation: popIn .28s cubic-bezier(.22,.68,0,1.2);
   }
-
+ 
   #modalHeader {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
     gap: 1rem;
   }
-
+ 
   #modalTitle {
     font-family: 'Rajdhani', sans-serif;
     font-size: 1.1rem;
@@ -414,7 +414,7 @@
     color: var(--text-main);
     line-height: 1.3;
   }
-
+ 
   #modalClose {
     flex-shrink: 0;
     width: 34px; height: 34px;
@@ -429,7 +429,7 @@
     line-height: 1;
   }
   #modalClose:hover { background: rgba(239,68,68,0.3); transform: scale(1.08); }
-
+ 
   #modalChartWrap {
     flex: 1;
     position: relative;
@@ -440,7 +440,7 @@
     width: 100% !important;
     height: 100% !important;
   }
-
+ 
   @media (max-width:600px) {
     #modalBox { padding: 1.2rem 1rem; }
     #modalTitle { font-size: .9rem; }
@@ -449,7 +449,7 @@
 </head>
 <body>
 <div id="root">
-
+ 
 <header>
   <div class="header-text">
     <h1>Evaluación - 6° Encuentro de Ingenierías UPAEP</h1>
@@ -461,7 +461,7 @@
     <div class="stat-pill"><span class="num">70%</span><span class="lbl">Acuerdo general</span></div>
   </div>
 </header>
-
+ 
 <nav class="tabs">
   <button class="active" onclick="showSection('general')">📊 General</button>
   <button onclick="showSection('org-previa')">📋 Org. Previa</button>
@@ -470,14 +470,15 @@
   <button onclick="showSection('coloquio')">💻 Coloquio</button>
   <button onclick="showSection('complementarias')">🏆 Complementarias</button>
   <button onclick="showSection('espacios')">🏛️ Espacios</button>
+  <button onclick="showSection('qr')">📲 Sistema QR</button>
   <button onclick="showSection('satisfaccion')">⭐ Satisfacción</button>
   <button onclick="showSection('comentarios')">💬 Comentarios</button>
 </nav>
-
+ 
 <!-- ══════════════════════════════════════════════════════ SECTION: GENERAL -->
 <section id="general" class="section active">
   <div class="section-title"><span class="icon">📊</span> Resumen General</div>
-
+ 
   <div class="grid-3" style="margin-bottom:1.2rem;">
     <div class="card" style="text-align:center;">
       <div class="card-title">Satisfacción Promedio</div>
@@ -500,7 +501,7 @@
       </div>
     </div>
   </div>
-
+ 
   <div class="grid-2">
     <div class="card">
       <div class="card-title">Índice de acuerdo por bloque</div>
@@ -517,7 +518,7 @@
     </div>
   </div>
 </section>
-
+ 
 <!-- ══════════════════════════════════════════════════════ SECTION: ORG PREVIA -->
 <section id="org-previa" class="section">
   <div class="section-title"><span class="icon">📋</span> Organización Previa al Evento</div>
@@ -543,7 +544,7 @@
     <div class="chart-wrap" style="height:260px;"><canvas id="chartOrgPrevComp"></canvas></div>
   </div>
 </section>
-
+ 
 <!-- ══════════════════════════════════════════════════════ SECTION: ORG DURANTE -->
 <section id="org-durante" class="section">
   <div class="section-title"><span class="icon">⚡</span> Organización Durante el Evento</div>
@@ -573,7 +574,7 @@
     <div class="chart-wrap" style="height:260px;"><canvas id="chartDurComp"></canvas></div>
   </div>
 </section>
-
+ 
 <!-- ══════════════════════════════════════════════════════ SECTION: ACTIVIDADES -->
 <section id="actividades" class="section">
   <div class="section-title"><span class="icon">🎓</span> Actividades (Conferencias, Talleres, Simposios)</div>
@@ -603,7 +604,7 @@
     <div class="chart-wrap" style="height:260px;"><canvas id="chartActComp"></canvas></div>
   </div>
 </section>
-
+ 
 <!-- ══════════════════════════════════════════════════════ SECTION: COLOQUIO -->
 <section id="coloquio" class="section">
   <div class="section-title"><span class="icon">💻</span> Coloquio Vía Remota</div>
@@ -644,7 +645,7 @@
     <div class="chart-wrap" style="height:260px;"><canvas id="chartColComp"></canvas></div>
   </div>
 </section>
-
+ 
 <!-- ══════════════════════════════════════════════════════ SECTION: COMPLEMENTARIAS -->
 <section id="complementarias" class="section">
   <div class="section-title"><span class="icon">🏆</span> Actividades Complementarias</div>
@@ -663,7 +664,7 @@
     <div class="chart-wrap" style="height:280px;"><canvas id="chartActSugieridas"></canvas></div>
   </div>
 </section>
-
+ 
 <!-- ══════════════════════════════════════════════════════ SECTION: ESPACIOS -->
 <section id="espacios" class="section">
   <div class="section-title"><span class="icon">🏛️</span> Espacios Físicos del Evento</div>
@@ -697,7 +698,52 @@
     <div class="chart-wrap" style="height:260px;"><canvas id="chartEspComp"></canvas></div>
   </div>
 </section>
-
+ 
+<!-- ══════════════════════════════════════════════════════ SECTION: QR -->
+<section id="qr" class="section">
+  <div class="section-title"><span class="icon">📲</span> Sistema QR — Dinámica de Premiación</div>
+ 
+  <div class="grid-2" style="margin-bottom:1.2rem;">
+    <div class="card" style="text-align:center;">
+      <div class="card-title">Puntuación Promedio</div>
+      <div class="gauge-wrap" style="padding:1rem 0;">
+        <div class="gauge-number" style="color:#f97316;">2.88</div>
+        <div class="stars">⭐⭐⭐☆☆</div>
+        <div class="gauge-label" style="margin-top:.5rem;">Promedio ponderado · escala 1–5</div>
+        <div style="margin-top:1rem; display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+          <div style="text-align:center;">
+            <div style="font-family:'Rajdhani',sans-serif; font-size:1.5rem; font-weight:700; color:#22c55e;">43%</div>
+            <div style="font-size:.72rem; color:var(--text-muted);">Positivo (4–5)</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-family:'Rajdhani',sans-serif; font-size:1.5rem; font-weight:700; color:#facc15;">19%</div>
+            <div style="font-size:.72rem; color:var(--text-muted);">Neutral (3)</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-family:'Rajdhani',sans-serif; font-size:1.5rem; font-weight:700; color:#ef4444;">37%</div>
+            <div style="font-size:.72rem; color:var(--text-muted);">Negativo (1–2)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Distribución de respuestas</div>
+      <div class="chart-wrap" style="height:260px;"><canvas id="chartQRDist"></canvas></div>
+    </div>
+  </div>
+ 
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Detalle con escala visual</div>
+      <div class="sat-bars" id="satBarsQR"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Comparativa: Sistema QR vs Satisfacción General</div>
+      <div class="chart-wrap" style="height:240px;"><canvas id="chartQRvsGeneral"></canvas></div>
+    </div>
+  </div>
+</section>
+ 
 <!-- ══════════════════════════════════════════════════════ SECTION: SATISFACCION -->
 <section id="satisfaccion" class="section">
   <div class="section-title"><span class="icon">⭐</span> Índice de Satisfacción General</div>
@@ -734,7 +780,7 @@
     <div class="sat-bars" id="satBarsDetailed"></div>
   </div>
 </section>
-
+ 
 <!-- ══════════════════════════════════════════════════════ SECTION: COMENTARIOS -->
 <section id="comentarios" class="section">
   <div class="section-title"><span class="icon">💬</span> Comentarios y Sugerencias</div>
@@ -757,13 +803,13 @@
     <div class="chart-wrap" style="height:220px;"><canvas id="chartSentimiento"></canvas></div>
   </div>
 </section>
-
+ 
 <footer>
-  Dashboard generado a partir de los resultados de la encuesta del 6° Encuentro de Ingenierías UPAEP 2026 · Elaborado por: Alejandro Jarero Mora / FTICD · 179 respuestas · Marzo 2026
+  Generado a partir de los resultados de la encuesta del 6° Encuentro de Ingenierías UPAEP 2026 · Elaborado por Alejandro Jarero Mora / FTICD · 179 respuestas · Marzo 2026
 </footer>
-
+ 
 </div><!-- /root -->
-
+ 
 <!-- ══ MODAL ══ -->
 <div id="chartModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div id="modalBackdrop"></div>
@@ -777,7 +823,7 @@
     </div>
   </div>
 </div>
-
+ 
 <script>
 // ══════════════════════════════════════════════
 // DATA
@@ -785,7 +831,7 @@
 const LIKERT_LABELS = ['Completamente de acuerdo','De acuerdo','Neutral','En desacuerdo','Completamente en desacuerdo'];
 const LIKERT_COLORS = ['#4f6eff','#38bdf8','#6b7280','#f97316','#ef4444'];
 const LIKERT_COLORS_ALPHA = ['rgba(79,110,255,0.85)','rgba(56,189,248,0.85)','rgba(107,114,128,0.8)','rgba(249,115,22,0.85)','rgba(239,68,68,0.85)'];
-
+ 
 const DATA = {
   medios: {
     labels: ['Profesores','Correo electrónico','Boletín estudiantil','Redes sociales','Canvas','Póster impreso','Otros'],
@@ -834,32 +880,39 @@ const DATA = {
   },
   sentimiento: { labels:['Positivo','Constructivo / sugerencia','Negativo / crítica'], values:[25,68,50] }
 };
-
+ 
 // ══════════════════════════════════════════════
 // HELPERS
 // ══════════════════════════════════════════════
 Chart.defaults.color = '#8896bb';
 Chart.defaults.borderColor = 'rgba(100,130,255,0.1)';
 Chart.defaults.font.family = 'Exo 2, sans-serif';
-
-function makePie(id, labels, values, colors) {
+ 
+// Store original chart configs for modal re-creation
+const CHART_CONFIGS = {};
+ 
+function storeAndCreate(id, config) {
   const ctx = document.getElementById(id);
   if (!ctx) return;
-  new Chart(ctx, {
+  CHART_CONFIGS[id] = JSON.parse(JSON.stringify(config));
+  new Chart(ctx, config);
+}
+ 
+function makePie(id, labels, values, colors) {
+  storeAndCreate(id, {
     type:'doughnut',
     data:{ labels, datasets:[{ data:values, backgroundColor:colors||['#4f6eff','#38bdf8','#a855f7','#22c55e','#facc15','#f97316','#ef4444'], borderWidth:1, borderColor:'rgba(255,255,255,0.05)' }] },
     options:{
       responsive:true, maintainAspectRatio:false,
+      animation:{ animateRotate:true, animateScale:true, duration:1400, easing:'easeInOutQuart' },
       plugins:{ legend:{ position:'right', labels:{ boxWidth:10, font:{size:10}, padding:6 } }, tooltip:{ callbacks:{ label: ctx => ` ${ctx.label}: ${ctx.raw} (${((ctx.raw/ctx.dataset.data.reduce((a,b)=>a+b,0))*100).toFixed(1)}%)` } } },
       cutout:'55%'
     }
   });
 }
-
+ 
 function makeLikertBar(id, caVal, daVal, nVal, edVal, cedVal) {
-  const ctx = document.getElementById(id);
-  if (!ctx) return;
-  new Chart(ctx, {
+  storeAndCreate(id, {
     type:'bar',
     data:{
       labels: LIKERT_LABELS,
@@ -867,15 +920,14 @@ function makeLikertBar(id, caVal, daVal, nVal, edVal, cedVal) {
     },
     options:{
       responsive:true, maintainAspectRatio:false, indexAxis:'y',
+      animation:{ duration:1200, easing:'easeInOutQuart', delay: ctx => ctx.dataIndex * 80 },
       plugins:{ legend:{display:false}, tooltip:{ callbacks:{ label: ctx => ` ${ctx.raw} respuestas` } } },
       scales:{ x:{ grid:{color:'rgba(255,255,255,0.04)'}, ticks:{font:{size:10}} }, y:{ grid:{display:false}, ticks:{font:{size:10}} } }
     }
   });
 }
-
+ 
 function makeGroupedLikert(id, items) {
-  const ctx = document.getElementById(id);
-  if (!ctx) return;
   const labels = items.map(i=>i.label);
   const keys = ['ca','da','n','ed','ced'];
   const names = ['C. de acuerdo','De acuerdo','Neutral','En desacuerdo','C. en desacuerdo'];
@@ -885,11 +937,12 @@ function makeGroupedLikert(id, items) {
     backgroundColor: LIKERT_COLORS_ALPHA[i],
     borderRadius:3
   }));
-  new Chart(ctx, {
+  storeAndCreate(id, {
     type:'bar',
     data:{ labels, datasets },
     options:{
       responsive:true, maintainAspectRatio:false,
+      animation:{ duration:1300, easing:'easeInOutQuart', delay: ctx => ctx.datasetIndex * 120 },
       plugins:{ legend:{ position:'bottom', labels:{ boxWidth:10, font:{size:10}, padding:8 } } },
       scales:{
         x:{ stacked:false, grid:{color:'rgba(255,255,255,0.04)'}, ticks:{font:{size:10}} },
@@ -898,41 +951,37 @@ function makeGroupedLikert(id, items) {
     }
   });
 }
-
+ 
 function makeHBar(id, labels, values, colors) {
-  const ctx = document.getElementById(id);
-  if (!ctx) return;
   const bg = colors || values.map((_,i)=>`hsl(${220+i*25},70%,60%)`);
-  new Chart(ctx, {
+  storeAndCreate(id, {
     type:'bar',
     data:{ labels, datasets:[{ data:values, backgroundColor:bg, borderRadius:5, borderSkipped:false }] },
     options:{
       responsive:true, maintainAspectRatio:false, indexAxis:'y',
+      animation:{ duration:1200, easing:'easeInOutQuart', delay: ctx => ctx.dataIndex * 60 },
       plugins:{ legend:{display:false}, tooltip:{ callbacks:{ label: ctx => ` ${ctx.raw}` } } },
       scales:{ x:{ grid:{color:'rgba(255,255,255,0.04)'}, ticks:{font:{size:10}} }, y:{ grid:{display:false}, ticks:{font:{size:10}, maxTicksLimit:12 } } }
     }
   });
 }
-
+ 
 function makeVBar(id, labels, values, colors) {
-  const ctx = document.getElementById(id);
-  if (!ctx) return;
   const bg = colors || values.map((_,i)=>`hsl(${220+i*20},70%,55%)`);
-  new Chart(ctx, {
+  storeAndCreate(id, {
     type:'bar',
     data:{ labels, datasets:[{ data:values, backgroundColor:bg, borderRadius:6, borderSkipped:false }] },
     options:{
       responsive:true, maintainAspectRatio:false,
+      animation:{ duration:1200, easing:'easeInOutQuart', delay: ctx => ctx.dataIndex * 80 },
       plugins:{ legend:{display:false} },
       scales:{ x:{ grid:{display:false}, ticks:{font:{size:10}} }, y:{ grid:{color:'rgba(255,255,255,0.04)'}, ticks:{font:{size:10}} } }
     }
   });
 }
-
+ 
 function makeRadar(id, labels, values) {
-  const ctx = document.getElementById(id);
-  if (!ctx) return;
-  new Chart(ctx, {
+  storeAndCreate(id, {
     type:'radar',
     data:{ labels, datasets:[{
       label:'% Acuerdo (CA+DA)',
@@ -945,12 +994,13 @@ function makeRadar(id, labels, values) {
     }]},
     options:{
       responsive:true, maintainAspectRatio:false,
+      animation:{ duration:1500, easing:'easeInOutQuart' },
       plugins:{ legend:{display:false} },
       scales:{ r:{ min:0, max:100, ticks:{ font:{size:9}, stepSize:20, backdropColor:'transparent' }, grid:{color:'rgba(255,255,255,0.1)'}, pointLabels:{font:{size:10},color:'#8896bb'} } }
     }
   });
 }
-
+ 
 // Satisfaction horizontal bars
 function buildSatBars(containerId, labels, values) {
   const c = document.getElementById(containerId);
@@ -965,12 +1015,12 @@ function buildSatBars(containerId, labels, values) {
     c.appendChild(row);
   });
 }
-
+ 
 // ══════════════════════════════════════════════
 // INIT
 // ══════════════════════════════════════════════
 window.addEventListener('DOMContentLoaded', () => {
-
+ 
   // GENERAL
   makePie('chartMedios', DATA.medios.labels, DATA.medios.values);
   makeVBar('chartActParticipo', DATA.actParticipo.labels, DATA.actParticipo.values, ['#6b7280','#4f6eff','#a855f7','#38bdf8','#22c55e','#f97316']);
@@ -980,51 +1030,59 @@ window.addEventListener('DOMContentLoaded', () => {
   );
   buildSatBars('satBarsGeneral', DATA.satisfaccion.labels, DATA.satisfaccion.values);
   makeVBar('chartSatBar', DATA.satisfaccion.labels, DATA.satisfaccion.values, ['#ef4444','#f97316','#facc15','#38bdf8','#22c55e']);
-
+ 
   // ORG PREVIA
   makeLikertBar('chartOrgPrev1', 75,44,34,12,14);
   makeLikertBar('chartOrgPrev2', 76,54,23,12,14);
   makeGroupedLikert('chartOrgPrevComp', DATA.orgPrev);
-
+ 
   // ORG DURANTE
   makeLikertBar('chartDur1', 57,69,31,11,11);
   makeLikertBar('chartDur2', 67,65,25,10,12);
   makeLikertBar('chartDur3', 61,60,30,17,11);
   makeGroupedLikert('chartDurComp', DATA.orgDur);
-
+ 
   // ACTIVIDADES
   makeLikertBar('chartAct1', 70,58,36,6,9);
   makeLikertBar('chartAct2', 69,64,28,8,10);
   makeLikertBar('chartAct3', 65,66,28,11,9);
   makeGroupedLikert('chartActComp', DATA.actividades);
-
+ 
   // COLOQUIO (excluye "No participó")
   makeLikertBar('chartCol1', 0,31,11,10,0);
   makeLikertBar('chartCol2', 0,31,10,10,0);
   makeLikertBar('chartCol3', 0,30,13,12,0);
   makeLikertBar('chartCol4', 0,30,14,11,0);
   makeGroupedLikert('chartColComp', DATA.coloquio);
-
+ 
   // COMPLEMENTARIAS
   makeHBar('chartCompParticipo', DATA.actParticipo.labels, DATA.actParticipo.values, ['#6b7280','#4f6eff','#a855f7','#38bdf8','#22c55e','#f97316']);
   makeHBar('chartCompProxima', DATA.actProxima.labels, DATA.actProxima.values, ['#4f6eff','#6b7280','#f97316','#22c55e','#a855f7','#38bdf8']);
   makeHBar('chartActSugieridas', DATA.actSugieridas.labels, DATA.actSugieridas.values);
-
+ 
   // ESPACIOS
   makeLikertBar('chartEsp1', 79,60,24,6,10);
   makeLikertBar('chartEsp2', 70,55,26,18,10);
   makeLikertBar('chartEsp3', 69,59,29,13,9);
   makeLikertBar('chartEsp4', 64,65,30,12,8);
   makeGroupedLikert('chartEspComp', DATA.espacios);
-
+ 
   // SATISFACCION
   makeVBar('chartSatDist', DATA.satisfaccion.labels, DATA.satisfaccion.values, ['#ef4444','#f97316','#facc15','#38bdf8','#22c55e']);
   buildSatBars('satBarsDetailed', DATA.satisfaccion.labels, DATA.satisfaccion.values);
-
+ 
+  // QR
+  makeVBar('chartQRDist', ['1 – Muy mala','2','3','4','5 – Muy buena'], [43,23,34,34,44], ['#ef4444','#f97316','#facc15','#38bdf8','#22c55e']);
+  buildSatBars('satBarsQR', ['1 – Muy mala','2','3','4','5 – Muy buena'], [43,23,34,34,44]);
+  makeGroupedLikert('chartQRvsGeneral', [
+    { label:'Sistema QR',         ca:44, da:34, n:34, ed:23, ced:43 },
+    { label:'Satisfacción general', ca:52, da:55, n:39, ed:21, ced:12 }
+  ]);
+ 
   // COMENTARIOS
   makeHBar('chartTemas', DATA.temas.labels, DATA.temas.values);
   makeHBar('chartSugerencias', DATA.sugerencias.labels, DATA.sugerencias.values);
-
+ 
   // Tag cloud
   const tags = [
     {t:'Más talleres', n:42}, {t:'Rifa / premios', n:25}, {t:'Visitas industriales', n:22},
@@ -1043,10 +1101,10 @@ window.addEventListener('DOMContentLoaded', () => {
     el.innerHTML = `${tag.t} <span class="count">${tag.n}</span>`;
     cloud.appendChild(el);
   });
-
+ 
   makePie('chartSentimiento', DATA.sentimiento.labels, DATA.sentimiento.values, ['#22c55e','#38bdf8','#ef4444']);
 });
-
+ 
 // ══════════════════════════════════════════════
 // TABS
 // ══════════════════════════════════════════════
@@ -1057,132 +1115,87 @@ function showSection(id) {
   event.currentTarget.classList.add('active');
   window.scrollTo({top:0, behavior:'smooth'});
 }
-
+ 
 // ══════════════════════════════════════════════
 // CHART EXPAND / MODAL
 // ══════════════════════════════════════════════
 let modalChartInstance = null;
-
-// Registry: canvasId → { type, data, options, title }
-const chartRegistry = {};
-
-function registerChart(id, type, data, options, title) {
-  chartRegistry[id] = { type, data: JSON.parse(JSON.stringify(data)), options, title };
+ 
+// Scale every numeric value for layout-related keys × factor
+const SCALE_KEYS = new Set(['size','boxWidth','boxHeight','padding','pointRadius','borderWidth','pointHitRadius']);
+ 
+function scaleFontSizes(obj, factor, seen = new WeakSet()) {
+  if (!obj || typeof obj !== 'object' || seen.has(obj)) return;
+  seen.add(obj);
+  for (const key of Object.keys(obj)) {
+    if (SCALE_KEYS.has(key) && typeof obj[key] === 'number') {
+      obj[key] = obj[key] * factor;
+    } else {
+      scaleFontSizes(obj[key], factor, seen);
+    }
+  }
 }
-
-// Wrap original chart-making functions to also register
-const _origMakePie = makePie;
-const _origMakeLikert = makeLikertBar;
-const _origMakeGrouped = makeGroupedLikert;
-const _origMakeHBar = makeHBar;
-const _origMakeVBar = makeVBar;
-const _origMakeRadar = makeRadar;
-
-// Override to capture registrations after DOMContentLoaded runs
-// We'll do it inline below by re-wrapping at call site.
-// Instead: after all charts are built, walk all .chart-wrap canvases.
-
+ 
 function initExpandable() {
-  // Walk every card that contains a canvas
   document.querySelectorAll('.card').forEach(card => {
     const canvas = card.querySelector('canvas');
-    if (!canvas) return;
-    const chartId = canvas.id;
-    if (!chartId) return;
-
-    // Get title from .card-title sibling
+    if (!canvas || !canvas.id) return;
+ 
     const titleEl = card.querySelector('.card-title');
     const title = titleEl ? titleEl.textContent.trim() : '';
-
+ 
     card.classList.add('expandable');
-    // Add expand hint badge
     const hint = document.createElement('span');
     hint.className = 'expand-hint';
     hint.textContent = '⤢ EXPANDIR';
     card.appendChild(hint);
-
+ 
     card.addEventListener('click', (e) => {
-      // Don't trigger if clicking a button inside
       if (e.target.closest('button')) return;
-      openModal(chartId, title);
+      openModal(canvas.id, title);
     });
   });
 }
-
-function openModal(sourceCanvasId, title) {
-  const sourceCanvas = document.getElementById(sourceCanvasId);
-  if (!sourceCanvas) return;
-
-  // Get the Chart.js instance attached to the source canvas
-  const sourceChart = Chart.getChart(sourceCanvas);
-  if (!sourceChart) return;
-
-  // Deep clone data and config
-  const clonedData = JSON.parse(JSON.stringify(sourceChart.data));
-  const clonedOptions = JSON.parse(JSON.stringify(sourceChart.options));
-
-  // Boost font sizes for modal view
-  function boostFonts(obj) {
-    if (!obj || typeof obj !== 'object') return;
-    if (obj.font && obj.font.size) obj.font.size = Math.min(obj.font.size * 1.4, 15);
-    for (const key of Object.keys(obj)) {
-      if (key !== 'data') boostFonts(obj[key]);
-    }
-  }
-  boostFonts(clonedOptions);
-
-  // Destroy previous modal chart
-  if (modalChartInstance) {
-    modalChartInstance.destroy();
-    modalChartInstance = null;
-  }
-
-  // Set title
+ 
+function openModal(canvasId, title) {
+  const cfg = CHART_CONFIGS[canvasId];
+  if (!cfg) return;
+ 
+  const modalCfg = JSON.parse(JSON.stringify(cfg));
+ 
+  // Scale all font/layout sizes × 3
+  scaleFontSizes(modalCfg, 3);
+ 
+  modalCfg.options.responsive = true;
+  modalCfg.options.maintainAspectRatio = false;
+  modalCfg.options.animation = { duration: 1200, easing: 'easeInOutQuart' };
+ 
+  // Destroy previous
+  if (modalChartInstance) { modalChartInstance.destroy(); modalChartInstance = null; }
+ 
   document.getElementById('modalTitle').textContent = title;
-
-  // Show modal
-  const modal = document.getElementById('chartModal');
-  modal.classList.add('open');
+  document.getElementById('chartModal').classList.add('open');
   document.body.style.overflow = 'hidden';
-
-  // Create new chart on modal canvas
-  const modalCanvas = document.getElementById('modalCanvas');
-  // Reset canvas
-  const parent = modalCanvas.parentElement;
-  const newCanvas = document.createElement('canvas');
-  newCanvas.id = 'modalCanvas';
-  parent.replaceChild(newCanvas, modalCanvas);
-
-  modalChartInstance = new Chart(newCanvas, {
-    type: sourceChart.config.type,
-    data: clonedData,
-    options: {
-      ...clonedOptions,
-      responsive: true,
-      maintainAspectRatio: false,
-      animation: { duration: 400, easing: 'easeOutQuart' }
-    }
-  });
+ 
+  // Fresh canvas
+  const wrap = document.getElementById('modalChartWrap');
+  wrap.innerHTML = '<canvas id="modalCanvas"></canvas>';
+ 
+  modalChartInstance = new Chart(document.getElementById('modalCanvas'), modalCfg);
 }
-
+ 
 function closeModal() {
-  const modal = document.getElementById('chartModal');
-  modal.classList.remove('open');
+  document.getElementById('chartModal').classList.remove('open');
   document.body.style.overflow = '';
-  if (modalChartInstance) {
-    modalChartInstance.destroy();
-    modalChartInstance = null;
-  }
+  if (modalChartInstance) { modalChartInstance.destroy(); modalChartInstance = null; }
 }
-
+ 
 document.getElementById('modalClose').addEventListener('click', closeModal);
 document.getElementById('modalBackdrop').addEventListener('click', closeModal);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-
-// Init expandable cards after charts are built
+ 
 window.addEventListener('DOMContentLoaded', () => {
-  // Small delay to ensure Chart.js instances are registered
-  setTimeout(initExpandable, 100);
+  setTimeout(initExpandable, 150);
 });
 </script>
 </body>
